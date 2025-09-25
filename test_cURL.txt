@@ -1,0 +1,49 @@
+curl --location 'http://127.0.0.1:8000/callback/encrypted/' \
+--header 'Content-Type: application/xml' \
+--data '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xml>
+  <corpid>TESTCO01</corpid>
+  <notifyreq>IMNEcO0m0u3sTrQFjQMK9IWq6mN5SOEqHeVyT58YEH9ZsAUCsA19vkuCeE0MIO12vzJmWLAO4WBC
+J3MFCXBooLZRx5EIAubSujseAOyoZqrBO8geChPHax+im/CgcptVHScVDbpxUvC6QeCCFZMprLPa
+rnVX0OaC2WVO9JOZEQCreTtLLXda67iYeq59VYEJ3cTmchuxKgSE19wlnVkjBY4MOgbGoZshRuWW
+8drrGgX7/C1AbNMFDXRiMkxbexOINukuoPAr2vn+YnLp+ijQJ+eZGRTETRDmlxvYSQhXcT7PoIfx
+qMzLBP8dOQLUpbMuxG7gwauDuFJHVKi5Rs5v2A==</notifyreq>
+  <enc_key>XhuTHzsMuEJoqasaM50gMGwcF2BN4s8DZfFCsRUoWfq+FSJKgrUbUP4MQgeDASob6MufDK9YR/Wb
+zNseocJFXF4GENURDa0byRLRQx6CuJYkJx/nNTFGB2CVfY3l9LDfFDa3NPrSDzpxppcs67UueQR6
+bPMf8Tbi9nA1I9wKZDeZHMnJsxncyxO4dPMbZQlR5ihqZqwBhdK6zB5Orxn7WeWh7VPsRQLr80Fy
+NPa9roF82+iErO0jiCMXxBO5ht3r1iwS5o2wumunEmZWWquu/NPPY0jiYOVFqrftAICgiFtGtoEW
+3jRPYa1g+2/tq5gfQCLeqzgCxHLniICwR8ujfg==</enc_key>
+</xml>
+'
+
+
+curl --location 'http://127.0.0.1:8000/callback/' \
+--header 'Content-Type: application/json' \
+--data '{
+    "transactionDetails": {
+        "paymentChannel": "CPQR",
+        "storeGrabID": "ST1234567890ABCDEFGH1234567890ABCD",
+        "txType": "PAYMENT",
+        "grabTxID": "cd5e8e33ead44abba444e6e9c736f036",
+        "partnerTxID": "0001",
+        "partnerGroupTxID": "",
+        "billRefNumber": "000-0000-0000-001",
+        "amount": 123457,
+        "refundedAmount": 0,
+        "currency": "SGD",
+        "paymentMethod": "GPWALLET",
+        "updated": 1769132400,
+        "paymentExpiryTime": 1769136000
+    },
+    "POSDetails": {
+        "terminalID": "TERM-01"
+    },
+    "statusDetails": {
+        "status": "SUCCESS",
+        "statusCode": "200",
+        "statusReason": "Transaction approved"
+    },
+    "promoDetails": {
+    },
+    "metadata": {}
+}'
